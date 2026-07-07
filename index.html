@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BudgetX - Money Manager | Toma el control de tu dinero</title>
+<meta name="description" content="BudgetX - Money Manager. Registra tus gastos, organiza tu presupuesto y ahorra más. Descárgala gratis en Google Play.">
+<meta name="theme-color" content="#8E24AA">
+<!-- Open Graph: vista previa al compartir el enlace -->
+<meta property="og:title" content="BudgetX - Money Manager">
+<meta property="og:description" content="Registra tus gastos, organiza tu presupuesto y ahorra más. Gratis en Google Play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23fff'/%3E%3Cg transform='translate(0.6,0.6) scale(0.95)'%3E%3Cg transform='translate(17.2,8.0) scale(-0.65,0.65)'%3E%3Cpath fill='%238E24AA' d='M7.964 1.527c-2.977 0-5.571 1.704-6.32 4.125h-.55A1 1 0 0 0 .11 6.824l.254 1.46a1.5 1.5 0 0 0 1.478 1.243h.263c.3.513.688.978 1.145 1.382l-.729 2.477a.5.5 0 0 0 .48.641h2a.5.5 0 0 0 .471-.332l.482-1.351c.635.173 1.31.267 2.011.267.707 0 1.388-.095 2.028-.272l.543 1.372a.5.5 0 0 0 .465.316h2a.5.5 0 0 0 .478-.645l-.761-2.506C13.81 9.895 14.5 8.559 14.5 7.069q0-.218-.02-.431c.261-.11.508-.266.705-.444.315.306.815.306.815-.417 0 .223-.5.223-.461-.026a1 1 0 0 0 .09-.255.7.7 0 0 0-.202-.645.58.58 0 0 0-.707-.098.74.74 0 0 0-.375.562c-.024.243.082.48.32.654a2 2 0 0 1-.259.153c-.534-2.664-3.284-4.595-6.442-4.595Z'/%3E%3C/g%3E%3Cg transform='rotate(-10 12.3 7.5)'%3E%3Cpath fill='%23FFD600' stroke='%23F9A825' stroke-width='0.35' d='M 10.5,7.5 a 1.8,1.8 0 1,0 3.6,0 a 1.8,1.8 0 1,0 -3.6,0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#8E24AA;
+    --purple-deep:#6A1B9A;
+    --gold:#FFD600;
+    --gold-dark:#F9A825;
+    --brown:#4E342E;
+
+    --bg:#FBF8FD;
+    --card:#FFFFFF;
+    --card-border:#EFE4F4;
+    --ink:#241629;
+    --muted:#6E5F76;
+    --track:#F1E6F6;
+    --shadow:rgba(110,27,154,.10);
+    --btn-bg:#241629;
+    --btn-text:#FFFFFF;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171019;
+      --card:#221A26;
+      --card-border:#332639;
+      --ink:#F3EAF7;
+      --muted:#B3A3BC;
+      --track:#332639;
+      --shadow:rgba(0,0,0,.35);
+      --btn-bg:#8E24AA;
+      --btn-text:#FFFFFF;
+    }
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 22px 40px;
+    text-align:center;
+  }
+  .wrap{width:100%;max-width:420px}
+
+  .app-icon{
+    width:96px;height:96px;
+    border-radius:24px;
+    margin:0 auto 16px;
+    display:block;
+    box-shadow:0 10px 28px var(--shadow);
+    background:#fff; /* el PNG tiene fondo blanco; se mantiene limpio en tema oscuro */
+  }
+
+  .app-name{
+    font-size:13px;font-weight:600;
+    letter-spacing:.10em;text-transform:uppercase;
+    color:var(--purple);
+    margin-bottom:8px;
+  }
+  @media (prefers-color-scheme: dark){
+    .app-name{color:#CE93D8}
+  }
+
+  h1{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:clamp(30px,8vw,38px);
+    letter-spacing:-0.02em;
+    line-height:1.12;
+    margin-bottom:10px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--purple) 0%,var(--purple-deep) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    h1 em{background:linear-gradient(120deg,#CE93D8 0%,#AB47BC 100%);-webkit-background-clip:text;background-clip:text}
+  }
+  .tagline{
+    color:var(--muted);
+    font-size:16.5px;
+    line-height:1.55;
+    margin-bottom:26px;
+  }
+
+  /* Tarjeta-firma: mini resumen de presupuesto animado */
+  .budget-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:20px 20px 22px;
+    margin-bottom:28px;
+    box-shadow:0 8px 24px var(--shadow);
+    text-align:left;
+  }
+  .budget-card .label{
+    font-size:12px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);
+    margin-bottom:4px;
+  }
+  .budget-card .amount{
+    font-family:'Sora',sans-serif;
+    font-weight:700;font-size:28px;letter-spacing:-0.02em;
+    margin-bottom:16px;
+  }
+  .row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .row .name{font-size:13.5px;font-weight:500;width:88px;color:var(--ink)}
+  .track{flex:1;height:9px;background:var(--track);border-radius:99px;overflow:hidden}
+  .fill{
+    height:100%;border-radius:99px;
+    background:linear-gradient(90deg,var(--purple) 0%,var(--purple-deep) 100%);
+    width:0;
+    animation:grow 1.1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .fill.gold{background:linear-gradient(90deg,var(--gold) 0%,var(--gold-dark) 100%)}
+  .row .pct{font-size:12.5px;font-weight:600;color:var(--muted);width:38px;text-align:right}
+  .available{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid var(--card-border);
+    font-size:13.5px;color:var(--muted);
+  }
+  .available strong{color:var(--ink);font-weight:600}
+  .r1 .fill{animation-delay:.15s}
+  .r2 .fill{animation-delay:.3s}
+  .r3 .fill{animation-delay:.45s}
+  @keyframes grow{to{width:var(--w)}}
+  @media (prefers-reduced-motion:reduce){
+    .fill{animation:none;width:var(--w)}
+  }
+
+  /* Botón principal a Google Play */
+  .play-btn{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:var(--btn-bg);color:var(--btn-text);
+    text-decoration:none;
+    border-radius:14px;
+    padding:16px 24px;
+    font-weight:600;font-size:16px;
+    transition:transform .15s ease;
+    box-shadow:0 6px 18px var(--shadow);
+  }
+  .play-btn:active{transform:scale(.98)}
+  .play-btn svg{flex-shrink:0}
+  .play-btn .txt{text-align:left;line-height:1.15}
+  .play-btn .txt small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:.03em}
+
+  .hint{
+    margin-top:14px;
+    font-size:13px;color:var(--muted);
+  }
+
+  .features{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin-top:26px;
+  }
+  .chip{
+    background:var(--track);
+    color:var(--purple-deep);
+    font-size:13px;font-weight:600;
+    padding:7px 14px;border-radius:99px;
+  }
+  @media (prefers-color-scheme: dark){
+    .chip{color:#CE93D8}
+  }
+
+  footer{
+    margin-top:34px;
+    font-size:12.5px;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="app-icon" role="img" aria-label="Ícono de BudgetX: alcancía morada con moneda dorada">
+    <svg viewBox="0 0 24 24" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(0.6,0.6) scale(0.95)">
+        <g transform="translate(17.2,8.0) scale(-0.65,0.65)">
+          <path fill="#8E24AA" d="M7.964 1.527c-2.977 0-5.571 1.704-6.32 4.125h-.55A1 1 0 0 0 .11 6.824l.254 1.46a1.5 1.5 0 0 0 1.478 1.243h.263c.3.513.688.978 1.145 1.382l-.729 2.477a.5.5 0 0 0 .48.641h2a.5.5 0 0 0 .471-.332l.482-1.351c.635.173 1.31.267 2.011.267.707 0 1.388-.095 2.028-.272l.543 1.372a.5.5 0 0 0 .465.316h2a.5.5 0 0 0 .478-.645l-.761-2.506C13.81 9.895 14.5 8.559 14.5 7.069q0-.218-.02-.431c.261-.11.508-.266.705-.444.315.306.815.306.815-.417 0 .223-.5.223-.461-.026a1 1 0 0 0 .09-.255.7.7 0 0 0-.202-.645.58.58 0 0 0-.707-.098.74.74 0 0 0-.375.562c-.024.243.082.48.32.654a2 2 0 0 1-.259.153c-.534-2.664-3.284-4.595-6.442-4.595Zm7.173 3.876a.6.6 0 0 1-.098.21l-.044-.025c-.146-.09-.157-.175-.152-.223a.24.24 0 0 1 .117-.173c.049-.027.08-.021.113.012a.2.2 0 0 1 .064.199Zm-8.999-.65a.5.5 0 1 1-.276-.96A7.6 7.6 0 0 1 7.964 3.5c.763 0 1.497.11 2.18.315a.5.5 0 1 1-.287.958A6.6 6.6 0 0 0 7.964 4.5c-.64 0-1.255.09-1.826.254ZM5 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0"/>
+        </g>
+        <g transform="rotate(-10 12.3 7.5)">
+          <path fill="#FFD600" stroke="#F9A825" stroke-width="0.35" d="M 10.5,7.5 a 1.8,1.8 0 1,0 3.6,0 a 1.8,1.8 0 1,0 -3.6,0"/>
+          <path fill="none" stroke="#F9A825" stroke-width="0.15" d="M 10.9,7.5 a 1.4,1.4 0 1,0 2.8,0 a 1.4,1.4 0 1,0 -2.8,0"/>
+          <g transform="translate(10.86,6.06) scale(0.18)">
+            <path fill="#4E342E" d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718z"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="app-name">BudgetX - Money Manager</div>
+  <h1>Tu plata, <em>bajo control</em></h1>
+  <p class="tagline">Registra tus gastos, organiza tu presupuesto y mira a dónde se va tu dinero — simple y sin enredos.</p>
+
+  <div class="budget-card" aria-hidden="true">
+    <div class="label">Presupuesto de julio</div>
+    <div class="amount">$1.250.000</div>
+    <div class="row r1">
+      <span class="name">Mercado</span>
+      <div class="track"><div class="fill" style="--w:42%"></div></div>
+      <span class="pct">42%</span>
+    </div>
+    <div class="row r2">
+      <span class="name">Transporte</span>
+      <div class="track"><div class="fill" style="--w:23%"></div></div>
+      <span class="pct">23%</span>
+    </div>
+    <div class="row r3">
+      <span class="name">Ahorro</span>
+      <div class="track"><div class="fill gold" style="--w:20%"></div></div>
+      <span class="pct">20%</span>
+    </div>
+    <div class="available">Disponible: <strong>$187.500</strong> (15%)</div>
+  </div>
+
+  <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.dtonybarajas.budgetx">
+    <svg width="26" height="28" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1.5 1.6C1.2 2 1 2.6 1 3.3v19.4c0 .7.2 1.3.5 1.7l.1.1L13 13.1v-.2L1.6 1.5l-.1.1z" fill="#00D7FE"/>
+      <path d="M16.8 17 13 13.1v-.2L16.8 9l.1.1 4.5 2.6c1.3.7 1.3 1.9 0 2.7L16.9 17l-.1-.1z" fill="#FFCE00"/>
+      <path d="M16.9 16.9 13 13 1.5 24.4c.4.5 1.1.5 1.9.1l13.5-7.6z" fill="#FF3A44"/>
+      <path d="M16.9 9.1 3.4 1.5C2.6 1 1.9 1.1 1.5 1.6L13 13l3.9-3.9z" fill="#00F076"/>
+    </svg>
+    <span class="txt"><small>DESCÁRGALA GRATIS EN</small>Google Play</span>
+  </a>
+  <p class="hint">Gratis · Compra única para quitar los anuncios</p>
+
+  <div class="features">
+    <span class="chip">📊 Gastos claros</span>
+    <span class="chip">🎯 Metas de ahorro</span>
+    <span class="chip">🌙 Tema claro y oscuro</span>
+  </div>
+
+  <footer>
+    © 2026 BudgetX · Hecho en Colombia 🇨🇴
+  </footer>
+
+</div>
+</body>
+</html>
